@@ -95,8 +95,8 @@ function armarTexto(filas: ConfirmationRow[]): string {
 
   const encabezado =
     porTurno.size === 1
-      ? 'Confirmamos el siguiente horario:'
-      : 'Confirmamos los siguientes horarios:';
+      ? '✅ Confirmamos el siguiente horario:'
+      : '✅ Confirmamos los siguientes horarios:';
 
   const lineas = [...porTurno.values()].map((grupo) => {
     const nombres = enumerar(grupo.map((fila) => `*${fila.messageName}*`));
