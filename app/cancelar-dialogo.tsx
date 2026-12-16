@@ -9,6 +9,12 @@ interface Props {
   motivos: Array<{ code: string; label: string }>;
   /** Nombre de su cónyuge si también atiende **este** turno; `null` si no. */
   conyuge: string | null;
+  /**
+   * El turno ya empezó: la baja se registra solo para el histórico, sin liberar
+   * el lugar ni convocar a nadie. Es el caso de quien faltó y del que el motivo
+   * se supo después.
+   */
+  pasado?: boolean;
   onCancelar: (reasonCode: string, reason: string, tambienConyuge: boolean) => Promise<void>;
   onCerrar: () => void;
 }
@@ -25,6 +31,7 @@ export function CancelarDialogo({
   turno,
   motivos,
   conyuge,
+  pasado = false,
   onCancelar,
   onCerrar,
 }: Props) {
@@ -51,10 +58,17 @@ export function CancelarDialogo({
   return (
     <div className="telon" role="dialog" aria-modal="true" aria-label="Cancelar turno">
       <div className="dialogo">
-        <h3>Cancelar turno</h3>
+        <h3>{pasado ? 'Registrar baja de un turno pasado' : 'Cancelar turno'}</h3>
         <p className="tenue">
           {nombre} · {turno}
         </p>
+
+        {pasado && (
+          <div className="aviso atencion">
+            Este turno ya pasó. La baja se registra solo para el histórico: no libera el lugar ni
+            aparece en la encuesta ni en las confirmaciones.
+          </div>
+        )}
 
         {error && <div className="aviso error">{error}</div>}
 
@@ -92,11 +106,13 @@ export function CancelarDialogo({
           </label>
         )}
 
-        <p className="tenue">
-          {tambienConyuge
-            ? 'Los dos lugares quedan libres de inmediato y aparecerán en la encuesta del grupo.'
-            : 'El lugar queda libre de inmediato y aparecerá en la encuesta del grupo.'}
-        </p>
+        {!pasado && (
+          <p className="tenue">
+            {tambienConyuge
+              ? 'Los dos lugares quedan libres de inmediato y aparecerán en la encuesta del grupo.'
+              : 'El lugar queda libre de inmediato y aparecerá en la encuesta del grupo.'}
+          </p>
+        )}
 
         <div className="dialogo-acciones">
           <button onClick={onCerrar} disabled={ocupado}>
@@ -104,10 +120,16 @@ export function CancelarDialogo({
           </button>
           <button className="primario" onClick={() => void confirmar()} disabled={ocupado}>
             {ocupado
-              ? 'Cancelando…'
-              : tambienConyuge
-                ? 'Cancelar a los dos'
-                : 'Confirmar cancelación'}
+              ? pasado
+                ? 'Registrando…'
+                : 'Cancelando…'
+              : pasado
+                ? tambienConyuge
+                  ? 'Registrar a los dos en el histórico'
+                  : 'Registrar en el histórico'
+                : tambienConyuge
+                  ? 'Cancelar a los dos'
+                  : 'Confirmar cancelación'}
           </button>
         </div>
       </div>

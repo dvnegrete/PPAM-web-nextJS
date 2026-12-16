@@ -247,6 +247,8 @@ export interface DashboardCancellation {
   reason: string | null;
   reasonCode: string | null;
   cancelledByName: string | null;
+  /** Registrada después de que empezó el turno: solo para el histórico. */
+  late: boolean;
 }
 
 export interface DashboardShift {

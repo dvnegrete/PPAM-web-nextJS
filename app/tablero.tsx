@@ -65,6 +65,8 @@ export function Tablero({ locationId }: { locationId: string }) {
     turno: string;
     /** Su cónyuge, si atiende este mismo turno. */
     conyuge: string | null;
+    /** El turno ya empezó: la baja queda solo en el histórico. */
+    pasado: boolean;
   } | null>(null);
   const [agregando, setAgregando] = useState<DashboardShift | null>(null);
   const [historialDe, setHistorialDe] = useState<string | null>(null);
@@ -112,10 +114,15 @@ export function Tablero({ locationId }: { locationId: string }) {
     });
     // Se confirma a quién alcanzó la baja: el segundo nombre no se ve en el
     // diálogo, y sin decirlo quedaría la duda de si entró.
+    const quienes = spouseCancelled
+      ? `${cancelando.nombre} y ${spouseCancelled}`
+      : cancelando.nombre;
     setAviso(
-      spouseCancelled
-        ? `Se cancelaron los turnos de ${cancelando.nombre} y ${spouseCancelled}.`
-        : `Se canceló el turno de ${cancelando.nombre}.`,
+      cancelando.pasado
+        ? `Quedó registrada en el histórico la baja de ${quienes}.`
+        : spouseCancelled
+          ? `Se cancelaron los turnos de ${quienes}.`
+          : `Se canceló el turno de ${quienes}.`,
     );
     setCancelando(null);
     await cargar();
@@ -175,7 +182,13 @@ export function Tablero({ locationId }: { locationId: string }) {
       const conyuge = persona?.spouseId
         ? (turno.participants.find((p) => p.participantId === persona.spouseId)?.name ?? null)
         : null;
-      setCancelando({ assignmentId, nombre, turno: turnoTexto, conyuge });
+      setCancelando({
+        assignmentId,
+        nombre,
+        turno: turnoTexto,
+        conyuge,
+        pasado: new Date(turno.startsAt).getTime() <= Date.now(),
+      });
     };
   }
 
@@ -369,6 +382,7 @@ export function Tablero({ locationId }: { locationId: string }) {
         <CancelarDialogo
           nombre={cancelando.nombre}
           conyuge={cancelando.conyuge}
+          pasado={cancelando.pasado}
           turno={cancelando.turno}
           motivos={CANCEL_REASONS}
           onCancelar={cancelar}

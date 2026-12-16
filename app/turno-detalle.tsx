@@ -95,6 +95,7 @@ export function TurnoDetalle({
               {baja.reasonCode && ` · ${baja.reasonCode}`}
               {baja.cancelledByName && ` · registró ${baja.cancelledByName}`}
               {baja.reason && ` · «${baja.reason}»`}
+              {baja.late && ' · registrada después del turno'}
             </span>
           </li>
         ))}
