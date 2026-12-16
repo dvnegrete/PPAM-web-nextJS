@@ -111,7 +111,7 @@ export function TurnoDetalle({
             <span className="nombre">{baja.name}</span>
             <span className="tenue detalle">
               canceló el {fechaCorta(baja.cancelledAt)}
-              {baja.reasonCode && ` · ${baja.reasonCode}`}
+              {baja.reasonLabel && ` · ${baja.reasonLabel}`}
               {baja.cancelledByName && ` · registró ${baja.cancelledByName}`}
               {baja.reason && ` · «${baja.reason}»`}
               {baja.late && ' · registrada después del turno'}

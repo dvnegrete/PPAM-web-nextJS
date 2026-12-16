@@ -246,6 +246,8 @@ export interface DashboardCancellation {
   cancelledAt: string | null;
   reason: string | null;
   reasonCode: string | null;
+  /** Nombre del motivo que resuelve el servidor, también de códigos que ya no se ofrecen. */
+  reasonLabel: string | null;
   cancelledByName: string | null;
   /** Registrada después de que empezó el turno: solo para el histórico. */
   late: boolean;
@@ -423,8 +425,13 @@ export interface TurnosDeParticipante {
 /** Motivos frecuentes de cancelación, alineados con el backend. */
 export const CANCEL_REASONS: Array<{ code: string; label: string }> = [
   { code: 'enfermedad', label: 'Enfermedad' },
-  { code: 'trabajo', label: 'Trabajo' },
-  { code: 'viaje', label: 'Viaje' },
+  { code: 'trabajo', label: 'Trabajo Seglar' },
+  { code: 'asamblea', label: 'Asamblea' },
+  { code: 'clases_reunion_prec', label: 'Clases ESP o Reunión Prec.' },
+  { code: 'asunto_personal', label: 'Asunto Personal' },
+  { code: 'campana_predicacion', label: 'Campaña Predicación' },
+  { code: 'reunion_asignacion_cong', label: 'Reunión o Asignación de Cong.' },
+  { code: 'visita_circuito', label: 'Visita de Circuito' },
   { code: 'otro', label: 'Otro' },
 ];
 
