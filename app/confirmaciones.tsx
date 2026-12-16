@@ -72,7 +72,7 @@ function enumerar(partes: string[]): string {
 function closingMessage(people: number): string {
   return people === 1
     ? 'Gracias hermano(a) por su disponibilidad, Jehová le bendiga'
-    : 'Gracias hermanos por su disponibilidad, Jehová les bendiga';
+    : 'Gracias hermanos(as) por su disponibilidad, Jehová les bendiga';
 }
 
 /**
