@@ -65,8 +65,15 @@ function enumerar(partes: string[]): string {
   return `${partes.slice(0, -1).join(', ')} y ${partes[partes.length - 1]}`;
 }
 
-/** Despedida del mensaje; la misma que redacta el servidor. */
-const CLOSING_MESSAGE = 'Gracias hermanos agradecemos su disponibilidad, Jehová les bendiga';
+/**
+ * Despedida del mensaje; la misma que redacta el servidor. En singular cuando
+ * se confirma a una sola persona, aunque cubra varios turnos.
+ */
+function closingMessage(people: number): string {
+  return people === 1
+    ? 'Gracias hermano(a) por su disponibilidad, Jehová le bendiga'
+    : 'Gracias hermanos por su disponibilidad, Jehová les bendiga';
+}
 
 /**
  * El mensaje con las filas que quedan.
@@ -97,7 +104,8 @@ function armarTexto(filas: ConfirmationRow[]): string {
     return `- ${grupo[0].dayLabel} de *${grupo[0].range}*: ${nombres}`;
   });
 
-  return `${encabezado}\n${lineas.join('\n')}\n\n${CLOSING_MESSAGE}`;
+  const personas = new Set(filas.map((fila) => fila.participantId)).size;
+  return `${encabezado}\n${lineas.join('\n')}\n\n${closingMessage(personas)}`;
 }
 
 /**
