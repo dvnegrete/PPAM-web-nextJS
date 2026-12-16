@@ -8,8 +8,10 @@ import {
   type ShiftCover,
 } from '@/lib/services/assignments';
 import { fetchDashboard, fetchRecentMovements } from '@/lib/services/dashboard';
+import { cancelShifts, reactivateShifts } from '@/lib/services/shifts';
 import type {
   Dashboard,
+  DashboardDay,
   DashboardShift,
   ExternalCover,
   Movement,
@@ -19,6 +21,7 @@ import { fechaCorta, rangoTurno } from '@/lib/horas';
 import { AgregarParticipante } from './agregar-participante';
 import { CalendarioMes } from './calendario-mes';
 import { CancelarDialogo } from './cancelar-dialogo';
+import { CancelarTurnoDialogo, ReactivarTurnoDialogo } from './cancelar-turno-dialogo';
 import { TurnoDetalle } from './turno-detalle';
 import { errorMessage } from '@/lib/errors';
 
@@ -69,6 +72,15 @@ export function Tablero({ locationId }: { locationId: string }) {
     pasado: boolean;
   } | null>(null);
   const [agregando, setAgregando] = useState<DashboardShift | null>(null);
+  /** Turnos completos por cancelar: uno, o los de un día. */
+  const [cancelandoTurnos, setCancelandoTurnos] = useState<{
+    etiquetaDia: string;
+    turnos: DashboardShift[];
+  } | null>(null);
+  const [reactivando, setReactivando] = useState<{
+    etiquetaDia: string;
+    turno: DashboardShift;
+  } | null>(null);
   const [historialDe, setHistorialDe] = useState<string | null>(null);
 
   const cargar = useCallback(async () => {
@@ -126,6 +138,42 @@ export function Tablero({ locationId }: { locationId: string }) {
     );
     setCancelando(null);
     await cargar();
+  }
+
+  async function cancelarTurnos(reasonCode: string, reason: string) {
+    if (!cancelandoTurnos) return;
+    const { turnos, etiquetaDia } = cancelandoTurnos;
+    const { cancelled } = await cancelShifts(
+      locationId,
+      turnos.map((turno) => turno.id),
+      { reasonCode, reason: reason || undefined },
+    );
+    const dia = etiquetaDia.toLowerCase();
+    setAviso(
+      turnos.length === 1
+        ? `Se canceló el turno de ${rangoTurno(turnos[0])} del ${dia}.`
+        : `Se cancelaron ${cancelled} turnos del ${dia}.`,
+    );
+    setCancelandoTurnos(null);
+    await cargar();
+  }
+
+  async function reactivar() {
+    if (!reactivando) return;
+    const { cancelledAssignments } = await reactivateShifts(locationId, [reactivando.turno.id]);
+    setAviso(
+      `Se reactivó el turno de ${rangoTurno(reactivando.turno)}.` +
+        (cancelledAssignments > 0
+          ? ` ${cancelledAssignments === 1 ? 'Una baja sigue registrada' : `${cancelledAssignments} bajas siguen registradas`}: si alguien sí va a asistir, agrégalo de nuevo.`
+          : ''),
+    );
+    setReactivando(null);
+    await cargar();
+  }
+
+  /** Los turnos del día que todavía se pueden cancelar. */
+  function vigentes(dia: DashboardDay): DashboardShift[] {
+    return dia.shifts.filter((turno) => turno.status !== 'CANCELLED');
   }
 
   /**
@@ -258,7 +306,13 @@ export function Tablero({ locationId }: { locationId: string }) {
           <div className="detalle-dia">
             {diaDetalle ? (
               <div className="tarjeta dia seccion-color verde">
-                <h3>{diaDetalle.label}</h3>
+                <CabeceraDia
+                  dia={diaDetalle}
+                  vigentes={vigentes(diaDetalle)}
+                  onCancelarDia={(turnos) =>
+                    setCancelandoTurnos({ etiquetaDia: diaDetalle.label, turnos })
+                  }
+                />
                 {diaDetalle.shifts.map((turno) => (
                   <TurnoDetalle
                     key={turno.id}
@@ -273,6 +327,10 @@ export function Tablero({ locationId }: { locationId: string }) {
                       `${diaDetalle.label}, ${rangoTurno(turno)}`,
                     )}
                     onAgregar={() => setAgregando(turno)}
+                    onCancelarTurno={() =>
+                      setCancelandoTurnos({ etiquetaDia: diaDetalle.label, turnos: [turno] })
+                    }
+                    onReactivar={() => setReactivando({ etiquetaDia: diaDetalle.label, turno })}
                   />
                 ))}
               </div>
@@ -359,7 +417,11 @@ export function Tablero({ locationId }: { locationId: string }) {
 
           {datos?.days.map((dia) => (
             <div key={dia.date} className="tarjeta dia seccion-color verde">
-              <h3>{dia.label}</h3>
+              <CabeceraDia
+                dia={dia}
+                vigentes={vigentes(dia)}
+                onCancelarDia={(turnos) => setCancelandoTurnos({ etiquetaDia: dia.label, turnos })}
+              />
               {dia.shifts.map((turno) => (
                 <TurnoDetalle
                   key={turno.id}
@@ -371,6 +433,10 @@ export function Tablero({ locationId }: { locationId: string }) {
                   }
                   onCancelar={abrirCancelacion(turno, `${dia.label}, ${rangoTurno(turno)}`)}
                   onAgregar={() => setAgregando(turno)}
+                  onCancelarTurno={() =>
+                    setCancelandoTurnos({ etiquetaDia: dia.label, turnos: [turno] })
+                  }
+                  onReactivar={() => setReactivando({ etiquetaDia: dia.label, turno })}
                 />
               ))}
             </div>
@@ -390,6 +456,24 @@ export function Tablero({ locationId }: { locationId: string }) {
         />
       )}
 
+      {cancelandoTurnos && (
+        <CancelarTurnoDialogo
+          etiquetaDia={cancelandoTurnos.etiquetaDia}
+          turnos={cancelandoTurnos.turnos}
+          onCancelar={cancelarTurnos}
+          onCerrar={() => setCancelandoTurnos(null)}
+        />
+      )}
+
+      {reactivando && (
+        <ReactivarTurnoDialogo
+          etiquetaDia={reactivando.etiquetaDia}
+          turno={reactivando.turno}
+          onReactivar={reactivar}
+          onCerrar={() => setReactivando(null)}
+        />
+      )}
+
       {agregando && (
         <AgregarParticipante
           locationId={locationId}
@@ -401,5 +485,32 @@ export function Tablero({ locationId }: { locationId: string }) {
         />
       )}
     </section>
+  );
+}
+
+/**
+ * Título del día con su acción de cancelarlo entero.
+ *
+ * El botón solo aparece con dos o más turnos vigentes: con uno solo, «Cancelar
+ * turno» dentro del turno hace lo mismo y no hace falta duplicarlo.
+ */
+function CabeceraDia({
+  dia,
+  vigentes,
+  onCancelarDia,
+}: {
+  dia: DashboardDay;
+  vigentes: DashboardShift[];
+  onCancelarDia: (turnos: DashboardShift[]) => void;
+}) {
+  return (
+    <div className="dia-cabecera">
+      <h3>{dia.label}</h3>
+      {vigentes.length > 1 && (
+        <button className="accion peligro" onClick={() => onCancelarDia(vigentes)}>
+          Cancelar todo el día
+        </button>
+      )}
+    </div>
   );
 }

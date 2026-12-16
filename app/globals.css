@@ -148,6 +148,10 @@ td.numero, th.numero { text-align: right; font-variant-numeric: tabular-nums; }
 
 .dia { margin-bottom: 0.9rem; }
 .dia h3 { text-transform: capitalize; margin-bottom: 0.7rem; }
+.dia-cabecera { display: flex; align-items: baseline; justify-content: space-between; gap: 0.6rem; flex-wrap: wrap; }
+.motivo-cancelacion { margin: 0.5rem 0 0; font-size: 0.85rem; }
+.personas.atenuadas .nombre { color: var(--texto-tenue); }
+.lista-turnos-afectados { margin: 0.4rem 0 0.8rem; padding-left: 1.1rem; display: flex; flex-direction: column; gap: 0.25rem; }
 
 /* La separación entre turnos la da el bloque de color de su cabecera; un borde
    gris encima dividiría dos veces lo mismo. */

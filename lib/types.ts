@@ -261,6 +261,9 @@ export interface DashboardShift {
   endMinute?: number;
   startsAt: string;
   status: 'PLANNED' | 'OPEN' | 'FULL' | 'CANCELLED';
+  /** Motivo ya redactado, si el turno se canceló completo. */
+  cancelledReason: string | null;
+  cancelledAt: string | null;
   capacity: number;
   occupied: number;
   /** Lugares que faltan para la meta del turno; es lo que se convoca. */
@@ -423,6 +426,13 @@ export const CANCEL_REASONS: Array<{ code: string; label: string }> = [
   { code: 'trabajo', label: 'Trabajo' },
   { code: 'viaje', label: 'Viaje' },
   { code: 'otro', label: 'Otro' },
+];
+
+/** Por qué se cancela un turno completo, alineados con el backend. */
+export const SHIFT_CANCEL_REASONS: Array<{ code: string; label: string }> = [
+  { code: 'sin_minimo', label: 'No se completó el mínimo de participantes' },
+  { code: 'no_llegaron', label: 'No llegaron los participantes' },
+  { code: 'decision', label: 'Decisión de los encargados' },
 ];
 
 // ---------------------------------------------------------------------------

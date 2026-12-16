@@ -18,6 +18,8 @@ interface Props {
   onAlternarHistorial: () => void;
   onCancelar: (assignmentId: string, nombre: string) => void;
   onAgregar: () => void;
+  onCancelarTurno: () => void;
+  onReactivar: () => void;
 }
 
 /**
@@ -34,9 +36,14 @@ export function TurnoDetalle({
   onAlternarHistorial,
   onCancelar,
   onAgregar,
+  onCancelarTurno,
+  onReactivar,
 }: Props) {
+  const cancelado = turno.status === 'CANCELLED';
   const hayMovimientos =
-    turno.cancellations.length > 0 || turno.participants.some((p) => p.origin === 'COVERAGE');
+    cancelado ||
+    turno.cancellations.length > 0 ||
+    turno.participants.some((p) => p.origin === 'COVERAGE');
 
   return (
     // `details` en vez de estado propio: el navegador se encarga del teclado y
@@ -55,7 +62,15 @@ export function TurnoDetalle({
         <span className="chevron" aria-hidden="true" />
       </summary>
 
-      <ul className="personas">
+      {cancelado && (
+        <p className="tenue motivo-cancelacion">
+          {turno.cancelledReason ?? 'Turno cancelado'}
+          {turno.cancelledAt && ` · el ${fechaCorta(turno.cancelledAt)}`}
+          {turno.participants.length > 0 && '. Estaban asignados:'}
+        </p>
+      )}
+
+      <ul className={cancelado ? 'personas atenuadas' : 'personas'}>
         {turno.participants.map((persona) => (
           <li key={persona.assignmentId}>
             <span className="nombre">
@@ -78,12 +93,16 @@ export function TurnoDetalle({
                 {persona.note && ` · «${persona.note}»`}
               </span>
             )}
-            <button
-              className="accion"
-              onClick={() => onCancelar(persona.assignmentId, persona.name)}
-            >
-              Cancelar
-            </button>
+            {/* En un turno cancelado no hay lugar que dar de baja: se reactiva
+                el turno o se deja como está. */}
+            {!cancelado && (
+              <button
+                className="accion"
+                onClick={() => onCancelar(persona.assignmentId, persona.name)}
+              >
+                Cancelar
+              </button>
+            )}
           </li>
         ))}
 
@@ -115,6 +134,13 @@ export function TurnoDetalle({
               : turno.freeSlots === 1
                 ? 'Agregar participante'
                 : `Agregar (faltan ${turno.freeSlots})`}
+          </button>
+        )}
+        {cancelado ? (
+          <button onClick={onReactivar}>Reactivar turno</button>
+        ) : (
+          <button className="peligro" onClick={onCancelarTurno}>
+            Cancelar turno
           </button>
         )}
         {hayMovimientos && (
