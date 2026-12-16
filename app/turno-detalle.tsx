@@ -139,8 +139,8 @@ export function TurnoDetalle({
         {cancelado ? (
           <button onClick={onReactivar}>Reactivar turno</button>
         ) : (
-          <button className="peligro" onClick={onCancelarTurno}>
-            Cancelar turno
+          <button className="contorno-peligro" onClick={onCancelarTurno}>
+            Cancelar turno completo
           </button>
         )}
         {hayMovimientos && (

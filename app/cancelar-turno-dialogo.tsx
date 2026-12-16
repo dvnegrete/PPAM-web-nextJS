@@ -49,9 +49,18 @@ export function CancelarTurnoDialogo({ etiquetaDia, turnos, onCancelar, onCerrar
 
   return (
     <div className="telon" role="dialog" aria-modal="true" aria-label="Cancelar turno completo">
-      <div className="dialogo">
-        <h3>{varios ? 'Cancelar todo el día' : 'Cancelar turno completo'}</h3>
-        <p className="tenue">{etiquetaDia}</p>
+      {/* Rojo y con la etiqueta de alcance al frente: se distingue a simple
+          vista del diálogo verde que cancela a una sola persona. */}
+      <div className="dialogo alcance-turno">
+        <span className="alcance">
+          {varios ? `Día completo · ${turnos.length} turnos` : 'Turno completo'}
+        </span>
+        <h3>{varios ? 'Cancelar todo el día' : 'Cancelar el turno completo'}</h3>
+        <p className="tenue">
+          {etiquetaDia}
+          {asignados > 0 &&
+            ` · afecta a ${asignados} ${asignados === 1 ? 'persona asignada' : 'personas asignadas'}`}
+        </p>
 
         <ul className="lista-turnos-afectados">
           {turnos.map((turno) => (
@@ -113,7 +122,7 @@ export function CancelarTurnoDialogo({ etiquetaDia, turnos, onCancelar, onCerrar
           <button onClick={onCerrar} disabled={ocupado}>
             Volver
           </button>
-          <button className="primario" onClick={() => void confirmar()} disabled={ocupado}>
+          <button className="primario-peligro" onClick={() => void confirmar()} disabled={ocupado}>
             {ocupado
               ? 'Cancelando…'
               : varios

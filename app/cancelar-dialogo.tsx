@@ -56,12 +56,14 @@ export function CancelarDialogo({
   }
 
   return (
-    <div className="telon" role="dialog" aria-modal="true" aria-label="Cancelar turno">
-      <div className="dialogo">
-        <h3>{pasado ? 'Registrar baja de un turno pasado' : 'Cancelar turno'}</h3>
-        <p className="tenue">
-          {nombre} · {turno}
-        </p>
+    <div className="telon" role="dialog" aria-modal="true" aria-label="Cancelar a un participante">
+      {/* Verde y con el nombre al frente: se distingue a simple vista del
+          diálogo rojo que cancela el turno completo. */}
+      <div className="dialogo alcance-persona">
+        <span className="alcance">{tambienConyuge ? 'Esta persona y su cónyuge' : 'Solo esta persona'}</span>
+        <h3>{pasado ? 'Registrar la baja de un participante' : 'Cancelar a un participante'}</h3>
+        <p className="persona-afectada">{nombre}</p>
+        <p className="tenue">{turno}</p>
 
         {pasado && (
           <div className="aviso atencion">

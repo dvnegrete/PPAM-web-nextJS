@@ -249,6 +249,32 @@ button.enlace {
   box-shadow: 0 12px 40px -12px rgba(20, 30, 25, 0.4);
 }
 .dialogo h3 { margin-bottom: 0.2rem; }
+
+/* Alcance de una cancelación. Los dos diálogos comparten forma, así que el color
+   y la etiqueta de arriba son lo que dice si se cancela a una persona (verde) o
+   el turno completo (rojo), antes de leer nada más. */
+.dialogo.alcance-persona { border-top: 4px solid var(--acento); }
+.dialogo.alcance-turno { border-top: 4px solid var(--alerta); }
+.dialogo .alcance {
+  display: inline-block;
+  margin-bottom: 0.5rem;
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.alcance-persona .alcance { color: var(--acento); }
+.alcance-turno .alcance { color: var(--alerta); }
+.dialogo .persona-afectada { margin: 0.15rem 0 0; font-size: 1.1rem; font-weight: 600; }
+
+button.primario-peligro { background: var(--alerta); border-color: var(--alerta); color: #fff; }
+button.primario-peligro:hover:not(:disabled) { border-color: var(--alerta); filter: brightness(0.92); }
+button.contorno-peligro {
+  color: var(--alerta);
+}
+button.contorno-peligro:hover:not(:disabled) { border-color: var(--alerta); background: var(--alerta-suave); }
 .dialogo-acciones { display: flex; gap: 0.5rem; justify-content: flex-end; margin-top: 1rem; }
 
 .lista-candidatos {

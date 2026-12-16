@@ -507,7 +507,7 @@ function CabeceraDia({
     <div className="dia-cabecera">
       <h3>{dia.label}</h3>
       {vigentes.length > 1 && (
-        <button className="accion peligro" onClick={() => onCancelarDia(vigentes)}>
+        <button className="accion contorno-peligro" onClick={() => onCancelarDia(vigentes)}>
           Cancelar todo el día
         </button>
       )}
