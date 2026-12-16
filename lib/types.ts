@@ -246,7 +246,11 @@ export interface DashboardCancellation {
   cancelledAt: string | null;
   reason: string | null;
   reasonCode: string | null;
+  /** Nombre del motivo que resuelve el servidor, también de códigos que ya no se ofrecen. */
+  reasonLabel: string | null;
   cancelledByName: string | null;
+  /** Registrada después de que empezó el turno: solo para el histórico. */
+  late: boolean;
 }
 
 export interface DashboardShift {
@@ -259,6 +263,9 @@ export interface DashboardShift {
   endMinute?: number;
   startsAt: string;
   status: 'PLANNED' | 'OPEN' | 'FULL' | 'CANCELLED';
+  /** Motivo ya redactado, si el turno se canceló completo. */
+  cancelledReason: string | null;
+  cancelledAt: string | null;
   capacity: number;
   occupied: number;
   /** Lugares que faltan para la meta del turno; es lo que se convoca. */
@@ -341,8 +348,7 @@ export interface PollOption {
 export interface PollDraft {
   question: string;
   options: PollOption[];
-  plainText: string;
-  /** Petición de apoyo para el grupo de suplencias, con la ubicación del punto. */
+  /** Pregunta para la encuesta del grupo de suplencias, con la ubicación del punto. */
   substitutesText: string;
   totalNeeded: number;
   truncated: boolean;
@@ -351,8 +357,7 @@ export interface PollDraft {
 
 /**
  * Una persona que cubre un turno y a la que todavía no se le ha confirmado en el
- * grupo. El nombre viene completo porque es lo que va entre corchetes, y ahí
- * tiene que quedar claro a quién hay que etiquetar.
+ * grupo. Trae el nombre completo para la lista y el abreviado para el mensaje.
  */
 export interface ConfirmationRow {
   /** `${shiftId}:${participantId}`; es lo que se devuelve al confirmar. */
@@ -366,7 +371,10 @@ export interface ConfirmationRow {
   range: string;
   startMinute: number;
   endMinute: number;
+  /** Nombre completo, para la lista. */
   name: string;
+  /** «María Guadalupe Olivares E.», para el mensaje. */
+  messageName: string;
   assignedAt: string | null;
   assignedByName: string | null;
 }
@@ -417,9 +425,21 @@ export interface TurnosDeParticipante {
 /** Motivos frecuentes de cancelación, alineados con el backend. */
 export const CANCEL_REASONS: Array<{ code: string; label: string }> = [
   { code: 'enfermedad', label: 'Enfermedad' },
-  { code: 'trabajo', label: 'Trabajo' },
-  { code: 'viaje', label: 'Viaje' },
+  { code: 'trabajo', label: 'Trabajo Seglar' },
+  { code: 'asamblea', label: 'Asamblea' },
+  { code: 'clases_reunion_prec', label: 'Clases ESP o Reunión Prec.' },
+  { code: 'asunto_personal', label: 'Asunto Personal' },
+  { code: 'campana_predicacion', label: 'Campaña Predicación' },
+  { code: 'reunion_asignacion_cong', label: 'Reunión o Asignación de Cong.' },
+  { code: 'visita_circuito', label: 'Visita de Circuito' },
   { code: 'otro', label: 'Otro' },
+];
+
+/** Por qué se cancela un turno completo, alineados con el backend. */
+export const SHIFT_CANCEL_REASONS: Array<{ code: string; label: string }> = [
+  { code: 'sin_minimo', label: 'No se completó el mínimo de participantes' },
+  { code: 'no_llegaron', label: 'No llegaron los participantes' },
+  { code: 'decision', label: 'Decisión de los encargados' },
 ];
 
 // ---------------------------------------------------------------------------

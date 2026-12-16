@@ -11,6 +11,109 @@
   --aviso: #7a6200;
   --aviso-suave: #fff9c2;
   --radio: 8px;
+
+  /* Superficies secundarias, texto sobre color y sombras: antes iban sueltos
+     por la hoja; como variables cambian solos con el tema. */
+  --superficie-alterna: #eef0f3;
+  --superficie-hover: #f1f3f5;
+  --asa: #c4cbd3;
+  --sobre-color: #ffffff;
+  --telon: var(--telon);
+  --sombra: var(--sombra);
+  --sombra-menu: var(--sombra-menu);
+  --sombra-acento: var(--sombra-acento);
+  --tono-azul: #1d4f91;
+  --tono-morado: #5b3a9b;
+  --tono-naranja: #a14a00;
+  --azul-suave: #eef3fb;
+  --naranja-suave: #fff0df;
+  --cancelado-fondo: #fbf5f5;
+  --tipo-fijo: #1f6f4a;        --tipo-fijo-suave: #e7f2ec;
+  --tipo-proximo: #1d4f91;     --tipo-proximo-suave: #eef3fb;
+  --tipo-sustitucion: #a14a00; --tipo-sustitucion-suave: #fff0df;
+  --tipo-inscripcion: #5b3a9b; --tipo-inscripcion-suave: #f1ebfb;
+  --tipo-manual: #35506b;      --tipo-manual-suave: #e9eff5;
+  --tipo-capitan: #7a5a00;     --tipo-capitan-suave: #fff3c4;
+
+  color-scheme: light;
+}
+
+/* Modo oscuro. La paleta va dos veces —elegida a mano, o por el sistema cuando
+   la elección es «Sistema»— porque CSS no deja compartir un bloque entre un
+   selector y una consulta de medios: si cambias una, cambia la otra. */
+:root[data-theme='dark'] {
+  --fondo: #12161c;
+  --superficie: #1b2129;
+  --borde: #2c3440;
+  --texto: #e6eaf0;
+  --texto-tenue: #9aa5b4;
+  --acento: #4cb782;
+  --acento-suave: #173326;
+  --alerta: #f0686e;
+  --alerta-suave: #3a1c1f;
+  --aviso: #e0c44a;
+  --aviso-suave: #332c10;
+  --superficie-alterna: #232a34;
+  --superficie-hover: #262e39;
+  --asa: #4a5563;
+  --sobre-color: #0f1418;
+  --telon: rgba(0, 0, 0, 0.6);
+  --sombra: rgba(0, 0, 0, 0.6);
+  --sombra-menu: rgb(0 0 0 / 45%);
+  --sombra-acento: rgba(76, 183, 130, 0.35);
+  --tono-azul: #79a7e6;
+  --tono-morado: #b39ae8;
+  --tono-naranja: #f0a35c;
+  --azul-suave: #182538;
+  --naranja-suave: #3a2612;
+  --cancelado-fondo: #2a1b1d;
+  /* Diálogo «Turnos» del participante: tonos algo más claros para leerse sobre
+     fondo oscuro sin perder el texto blanco de sus cabeceras. */
+  --tipo-fijo: #2f8f63;        --tipo-fijo-suave: #16291f;
+  --tipo-proximo: #3a6fb8;     --tipo-proximo-suave: #172233;
+  --tipo-sustitucion: #c0640f; --tipo-sustitucion-suave: #33230f;
+  --tipo-inscripcion: #7a57c2; --tipo-inscripcion-suave: #241c35;
+  --tipo-manual: #557494;      --tipo-manual-suave: #1c2530;
+  --tipo-capitan: #c9a227;     --tipo-capitan-suave: #302810;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-theme='system'] {
+    --fondo: #12161c;
+    --superficie: #1b2129;
+    --borde: #2c3440;
+    --texto: #e6eaf0;
+    --texto-tenue: #9aa5b4;
+    --acento: #4cb782;
+    --acento-suave: #173326;
+    --alerta: #f0686e;
+    --alerta-suave: #3a1c1f;
+    --aviso: #e0c44a;
+    --aviso-suave: #332c10;
+    --superficie-alterna: #232a34;
+    --superficie-hover: #262e39;
+    --asa: #4a5563;
+    --sobre-color: #0f1418;
+    --telon: rgba(0, 0, 0, 0.6);
+    --sombra: rgba(0, 0, 0, 0.6);
+    --sombra-menu: rgb(0 0 0 / 45%);
+    --sombra-acento: rgba(76, 183, 130, 0.35);
+    --tono-azul: #79a7e6;
+    --tono-morado: #b39ae8;
+    --tono-naranja: #f0a35c;
+    --azul-suave: #182538;
+    --naranja-suave: #3a2612;
+    --cancelado-fondo: #2a1b1d;
+    /* Diálogo «Turnos» del participante: tonos algo más claros para leerse sobre
+       fondo oscuro sin perder el texto blanco de sus cabeceras. */
+    --tipo-fijo: #2f8f63;        --tipo-fijo-suave: #16291f;
+    --tipo-proximo: #3a6fb8;     --tipo-proximo-suave: #172233;
+    --tipo-sustitucion: #c0640f; --tipo-sustitucion-suave: #33230f;
+    --tipo-inscripcion: #7a57c2; --tipo-inscripcion-suave: #241c35;
+    --tipo-manual: #557494;      --tipo-manual-suave: #1c2530;
+    --tipo-capitan: #c9a227;     --tipo-capitan-suave: #302810;
+    color-scheme: dark;
+  }
 }
 
 * {
@@ -51,7 +154,7 @@ button:disabled { opacity: 0.55; cursor: not-allowed; }
 button.primario {
   background: var(--acento);
   border-color: var(--acento);
-  color: #fff;
+  color: var(--sobre-color);
 }
 
 input, select, textarea {
@@ -148,6 +251,10 @@ td.numero, th.numero { text-align: right; font-variant-numeric: tabular-nums; }
 
 .dia { margin-bottom: 0.9rem; }
 .dia h3 { text-transform: capitalize; margin-bottom: 0.7rem; }
+.dia-cabecera { display: flex; align-items: baseline; justify-content: space-between; gap: 0.6rem; flex-wrap: wrap; }
+.motivo-cancelacion { margin: 0.5rem 0 0; font-size: 0.85rem; }
+.personas.atenuadas .nombre { color: var(--texto-tenue); }
+.lista-turnos-afectados { margin: 0.4rem 0 0.8rem; padding-left: 1.1rem; display: flex; flex-direction: column; gap: 0.25rem; }
 
 /* La separación entre turnos la da el bloque de color de su cabecera; un borde
    gris encima dividiría dos veces lo mismo. */
@@ -230,7 +337,7 @@ button.enlace {
 
 .telon {
   position: fixed; inset: 0;
-  background: rgba(20, 30, 25, 0.45);
+  background: var(--telon);
   display: flex; align-items: center; justify-content: center;
   padding: 1rem; z-index: 50;
 }
@@ -242,9 +349,35 @@ button.enlace {
   width: min(430px, 100%);
   max-height: 85vh;
   overflow-y: auto;
-  box-shadow: 0 12px 40px -12px rgba(20, 30, 25, 0.4);
+  box-shadow: 0 12px 40px -12px var(--sombra);
 }
 .dialogo h3 { margin-bottom: 0.2rem; }
+
+/* Alcance de una cancelación. Los dos diálogos comparten forma, así que el color
+   y la etiqueta de arriba son lo que dice si se cancela a una persona (verde) o
+   el turno completo (rojo), antes de leer nada más. */
+.dialogo.alcance-persona { border-top: 4px solid var(--acento); }
+.dialogo.alcance-turno { border-top: 4px solid var(--alerta); }
+.dialogo .alcance {
+  display: inline-block;
+  margin-bottom: 0.5rem;
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.alcance-persona .alcance { color: var(--acento); }
+.alcance-turno .alcance { color: var(--alerta); }
+.dialogo .persona-afectada { margin: 0.15rem 0 0; font-size: 1.1rem; font-weight: 600; }
+
+button.primario-peligro { background: var(--alerta); border-color: var(--alerta); color: var(--sobre-color); }
+button.primario-peligro:hover:not(:disabled) { border-color: var(--alerta); filter: brightness(0.92); }
+button.contorno-peligro {
+  color: var(--alerta);
+}
+button.contorno-peligro:hover:not(:disabled) { border-color: var(--alerta); background: var(--alerta-suave); }
 .dialogo-acciones { display: flex; gap: 0.5rem; justify-content: flex-end; margin-top: 1rem; }
 
 .lista-candidatos {
@@ -406,7 +539,7 @@ pre.bloque {
 .celda.activa { border-color: var(--acento); background: var(--acento-suave); }
 .celda.hoy .numero {
   background: var(--acento);
-  color: #fff;
+  color: var(--sobre-color);
   border-radius: 999px;
   width: 1.45rem;
   height: 1.45rem;
@@ -834,7 +967,7 @@ pre.bloque {
   margin-left: auto;
   padding: 0.05rem 0.4rem;
   border-radius: 4px;
-  background: #eef0f3;
+  background: var(--superficie-alterna);
   font-size: 0.65rem;
   letter-spacing: 0.02em;
   text-transform: none;
@@ -853,7 +986,7 @@ pre.bloque {
   font-size: 0.92rem;
 }
 .lateral-item .icono { color: var(--texto-tenue); }
-.lateral-item:hover:not(:disabled) { background: #f1f3f5; }
+.lateral-item:hover:not(:disabled) { background: var(--superficie-hover); }
 .lateral-item.activo { background: var(--acento-suave); color: var(--acento); font-weight: 600; }
 .lateral-item.activo .icono { color: var(--acento); }
 
@@ -882,7 +1015,7 @@ pre.bloque {
   flex: none;
   border-radius: 50%;
   background: var(--acento);
-  color: #fff;
+  color: var(--sobre-color);
   font-size: 0.8rem;
   font-weight: 700;
 }
@@ -897,9 +1030,9 @@ pre.bloque {
   background: var(--superficie);
   border: 1px solid var(--borde);
   border-radius: 12px;
-  box-shadow: 0 12px 32px rgb(28 36 48 / 16%);
+  box-shadow: 0 12px 32px var(--sombra-menu);
 }
-.menu-cuenta-quien { padding: 0.75rem 0.9rem; border-bottom: 1px solid #eef0f3; }
+.menu-cuenta-quien { padding: 0.75rem 0.9rem; border-bottom: 1px solid var(--superficie-alterna); }
 .menu-cuenta-quien strong { display: block; font-size: 0.9rem; }
 .menu-cuenta-quien .tenue { display: block; font-size: 0.78rem; overflow-wrap: anywhere; }
 .menu-cuenta button {
@@ -914,9 +1047,42 @@ pre.bloque {
   background: transparent;
   text-align: left;
 }
-.menu-cuenta button + button { border-top: 1px solid #eef0f3; }
+.menu-cuenta button + button { border-top: 1px solid var(--superficie-alterna); }
 .menu-cuenta button:hover:not(:disabled) { background: var(--fondo); }
 .menu-cuenta button .icono { color: var(--texto-tenue); }
+
+/* Selector de tema, en el menú de la cuenta y en la hoja «Más» del teléfono.
+   Los selectores llevan `.menu-cuenta`/`.hoja` delante para ganarle a los
+   estilos de fila de esos menús. */
+.selector-tema {
+  display: flex; align-items: center; gap: 0.6rem;
+  padding: 0.55rem 0.9rem;
+  border-bottom: 1px solid var(--superficie-alterna);
+}
+.selector-tema-titulo { font-size: 0.85rem; color: var(--texto-tenue); }
+.selector-tema-opciones {
+  display: flex; flex: 1; gap: 2px; padding: 2px;
+  border-radius: var(--radio);
+  background: var(--superficie-alterna);
+}
+.selector-tema .selector-tema-opciones button,
+.menu-cuenta .selector-tema .selector-tema-opciones button {
+  flex: 1; justify-content: center;
+  width: auto; min-height: 2rem;
+  padding: 0 0.5rem;
+  border: 0; border-radius: calc(var(--radio) - 2px);
+  background: transparent;
+  color: var(--texto-tenue);
+  font-size: 0.85rem;
+  text-align: center;
+}
+.selector-tema .selector-tema-opciones button.activo,
+.menu-cuenta .selector-tema .selector-tema-opciones button.activo {
+  background: var(--superficie);
+  color: var(--texto);
+  font-weight: 600;
+  box-shadow: 0 1px 3px var(--sombra-menu);
+}
 .peligro, .peligro .icono { color: var(--alerta) !important; }
 
 /* --- Teléfono ----------------------------------------------------- */
@@ -966,7 +1132,7 @@ pre.bloque {
     position: fixed;
     inset: 0 0 var(--alto-barra-inferior) 0;
     z-index: 44;
-    background: rgba(20, 30, 25, 0.45);
+    background: var(--telon);
   }
   .hoja {
     max-height: 100%;
@@ -975,7 +1141,7 @@ pre.bloque {
     background: var(--fondo);
     border-radius: 20px 20px 0 0;
   }
-  .hoja-asa { width: 2.5rem; height: 4px; margin: 0 auto 0.5rem; border-radius: 2px; background: #c4cbd3; }
+  .hoja-asa { width: 2.5rem; height: 4px; margin: 0 auto 0.5rem; border-radius: 2px; background: var(--asa); }
   .hoja .lateral-grupo-titulo { padding-left: 0.25rem; padding-right: 0.25rem; }
   .hoja-intro { margin: 0.25rem 0 0.75rem; }
 
@@ -1034,7 +1200,7 @@ pre.bloque {
     margin: 0;
     padding: 0 0.25rem;
     border: 0;
-    border-top: 1px solid #eef0f3;
+    border-top: 1px solid var(--superficie-alterna);
     border-radius: 0;
     background: transparent;
     text-align: left;
@@ -1095,23 +1261,23 @@ pre.bloque {
 .seccion-color {
   --tono: var(--acento);
   border-color: color-mix(in srgb, var(--tono) 35%, var(--borde));
-  border-left: 4px solid color-mix(in srgb, var(--tono) 70%, white);
+  border-left: 4px solid color-mix(in srgb, var(--tono) 70%, var(--superficie));
 }
 .seccion-color > h3,
 .seccion-color > summary,
 .seccion-color > .calendario-cabecera h3 { color: var(--tono); }
 .confirmaciones-nota { margin: 0.7rem 0 0; font-size: 0.85rem; }
-.seccion-color.azul { --tono: #1d4f91; }
-.seccion-color.morado { --tono: #5b3a9b; }
-.seccion-color.naranja { --tono: #a14a00; }
+.seccion-color.azul { --tono: var(--tono-azul); }
+.seccion-color.morado { --tono: var(--tono-morado); }
+.seccion-color.naranja { --tono: var(--tono-naranja); }
 
 /* En el Tablero, cada turno lleva además una franja con el color de su estado:
    el mismo lenguaje de borde, aplicado a lo que ya decía el fondo. */
 .turno > .turno-cabecera { border-left: 4px solid var(--borde); }
-.turno.ok > .turno-cabecera { border-left-color: color-mix(in srgb, var(--acento) 70%, white); }
-.turno.bajoCupo > .turno-cabecera { border-left-color: color-mix(in srgb, var(--aviso) 70%, white); }
+.turno.ok > .turno-cabecera { border-left-color: color-mix(in srgb, var(--acento) 70%, var(--superficie)); }
+.turno.bajoCupo > .turno-cabecera { border-left-color: color-mix(in srgb, var(--aviso) 70%, var(--superficie)); }
 .turno.bajoMinimo > .turno-cabecera,
-.turno.cancelado > .turno-cabecera { border-left-color: color-mix(in srgb, var(--alerta) 70%, white); }
+.turno.cancelado > .turno-cabecera { border-left-color: color-mix(in srgb, var(--alerta) 70%, var(--superficie)); }
 
 /* ------------------------------------------------------------------ */
 /* El padrón en el teléfono: menos columnas, sin romper la tabla       */
@@ -1196,6 +1362,13 @@ pre.bloque {
   font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
   font-size: 17px;
   line-height: 1.3;
+  /* La imagen se comparte en WhatsApp y siempre va en claro, sea cual sea el
+     tema del panel: aquí se fijan los valores claros de las variables que usa. */
+  --acento: #1f6f4a;
+  --texto: #1c2430;
+  --texto-tenue: #5b6775;
+  --fondo: #f6f7f9;
+  color-scheme: light;
   /* Color de la imagen; el fin de semana lleva el suyo para distinguirla. */
   --rol-color: var(--acento);
   --rol-franja: #f6f7f9;
@@ -1293,7 +1466,7 @@ pre.bloque {
   font-size: 1.05rem;
   border: 2px solid var(--acento);
   border-radius: 12px;
-  box-shadow: 0 2px 10px -4px rgba(31, 111, 74, 0.45);
+  box-shadow: 0 2px 10px -4px var(--sombra-acento);
 }
 .buscador-destacado input:focus { outline: 3px solid var(--acento-suave); }
 .buscador-lupa {
@@ -1310,7 +1483,7 @@ pre.bloque {
   width: 40px; height: 40px;
   border-radius: 50%;
   background: var(--acento);
-  color: #fff;
+  color: var(--sobre-color);
   display: flex; align-items: center; justify-content: center;
   font-size: 0.85rem; font-weight: 700;
 }
@@ -1364,12 +1537,12 @@ pre.bloque {
 
 .dialogo-turnos {
   /* Un color por tipo de turno; el fondo suave y el tono fuerte van en par. */
-  --fijo: #1f6f4a;        --fijo-suave: #e7f2ec;
-  --proximo: #1d4f91;     --proximo-suave: #eef3fb;
-  --sustitucion: #a14a00; --sustitucion-suave: #fff0df;
-  --inscripcion: #5b3a9b; --inscripcion-suave: #f1ebfb;
-  --manual: #35506b;      --manual-suave: #e9eff5;
-  --capitan: #7a5a00;     --capitan-suave: #fff3c4;
+  --fijo: var(--tipo-fijo);               --fijo-suave: var(--tipo-fijo-suave);
+  --proximo: var(--tipo-proximo);         --proximo-suave: var(--tipo-proximo-suave);
+  --sustitucion: var(--tipo-sustitucion); --sustitucion-suave: var(--tipo-sustitucion-suave);
+  --inscripcion: var(--tipo-inscripcion); --inscripcion-suave: var(--tipo-inscripcion-suave);
+  --manual: var(--tipo-manual);           --manual-suave: var(--tipo-manual-suave);
+  --capitan: var(--tipo-capitan);         --capitan-suave: var(--tipo-capitan-suave);
   padding: 0;
   overflow-x: hidden;
 }
@@ -1462,7 +1635,7 @@ pre.bloque {
 .turno-fecha.sustitucion { --tono: var(--sustitucion); --tono-suave: var(--sustitucion-suave); }
 .turno-fecha.inscripcion { --tono: var(--inscripcion); --tono-suave: var(--inscripcion-suave); }
 .turno-fecha.manual { --tono: var(--manual); --tono-suave: var(--manual-suave); }
-.turno-fecha.cancelado { --tono: var(--alerta); --tono-suave: var(--alerta-suave); background: #fbf5f5; }
+.turno-fecha.cancelado { --tono: var(--alerta); --tono-suave: var(--alerta-suave); background: var(--cancelado-fondo); }
 
 .turno-dia {
   width: 48px; padding: 0.3rem 0;
@@ -1530,7 +1703,7 @@ pre.bloque {
   min-width: 1.2rem; padding: 0 0.3rem;
   border-radius: 999px;
   background: var(--aviso-suave); color: var(--aviso);
-  border: 1px solid color-mix(in srgb, var(--aviso) 40%, white);
+  border: 1px solid color-mix(in srgb, var(--aviso) 40%, var(--superficie));
   font-size: 0.7rem; line-height: 1.15rem; text-align: center;
 }
 .fixed-day-title { margin: 0.7rem 0 0.5rem; font-size: 0.85rem; }
@@ -1540,7 +1713,7 @@ pre.bloque {
   --tone: var(--aviso);
   padding: 0.6rem 0.7rem 0.7rem;
   border: 1px solid var(--borde);
-  border-left: 4px solid color-mix(in srgb, var(--tone) 70%, white);
+  border-left: 4px solid color-mix(in srgb, var(--tone) 70%, var(--superficie));
   border-radius: 10px;
   background: var(--superficie);
   min-width: 0;
@@ -1566,7 +1739,7 @@ pre.bloque {
 }
 
 /* Botón de una acción que quita algo: rojo, para que no se confunda con el primario. */
-button.danger { background: var(--alerta); border-color: var(--alerta); color: #fff; }
+button.danger { background: var(--alerta); border-color: var(--alerta); color: var(--sobre-color); }
 button.danger:hover:not(:disabled) { border-color: var(--alerta); filter: brightness(0.93); }
 
 /* Baja definitiva, al pie del diálogo de turnos: apartada y en rojo suave para
@@ -1575,7 +1748,7 @@ button.danger:hover:not(:disabled) { border-color: var(--alerta); filter: bright
   margin: 1rem;
   padding: 0.85rem;
   border: 1px solid color-mix(in srgb, var(--alerta) 35%, var(--borde));
-  border-left: 4px solid color-mix(in srgb, var(--alerta) 70%, white);
+  border-left: 4px solid color-mix(in srgb, var(--alerta) 70%, var(--superficie));
   border-radius: 12px;
   display: flex; flex-wrap: wrap; align-items: center; gap: 0.7rem 1rem;
 }
@@ -1616,9 +1789,9 @@ button.danger:hover:not(:disabled) { border-color: var(--alerta); filter: bright
   border-radius: 8px;
   background: var(--fondo);
 }
-.month-shift.completo { --tone: color-mix(in srgb, var(--acento) 70%, white); }
-.month-shift.faltante { --tone: color-mix(in srgb, var(--aviso) 70%, white); }
-.month-shift.critico { --tone: color-mix(in srgb, var(--alerta) 70%, white); }
+.month-shift.completo { --tone: color-mix(in srgb, var(--acento) 70%, var(--superficie)); }
+.month-shift.faltante { --tone: color-mix(in srgb, var(--aviso) 70%, var(--superficie)); }
+.month-shift.critico { --tone: color-mix(in srgb, var(--alerta) 70%, var(--superficie)); }
 .month-shift-range { font-variant-numeric: tabular-nums; }
 .month-shift > .etiqueta { justify-self: start; font-variant-numeric: tabular-nums; }
 .month-shift-people { min-width: 0; display: flex; flex-wrap: wrap; gap: 0.1rem 0.9rem; }
@@ -1638,8 +1811,8 @@ button.danger:hover:not(:disabled) { border-color: var(--alerta); filter: bright
 .stat b { color: inherit; }
 .stat.served { background: var(--acento-suave); color: var(--acento); }
 .stat.cancelled { background: var(--alerta-suave); color: var(--alerta); }
-.stat.covered { background: #fff0df; color: #a14a00; }
-.stat.upcoming { background: #eef3fb; color: #1d4f91; }
+.stat.covered { background: var(--naranja-suave); color: var(--tono-naranja); }
+.stat.upcoming { background: var(--azul-suave); color: var(--tono-azul); }
 
 @media (max-width: 700px) {
   .month-shift { grid-template-columns: minmax(0, 1fr) auto; }

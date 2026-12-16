@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import type { Location } from '@/lib/types';
 import { Icono, type NombreIcono } from './iconos';
 import { IconoWhatsApp } from './icono-whatsapp';
+import { SelectorTema } from './selector-tema';
 
 export type GrupoId = 'operacion' | 'whatsapp' | 'personas' | 'analisis' | 'admin';
 
@@ -211,6 +212,7 @@ export function Navegacion({
                 <strong>{nombre}</strong>
                 {correo && <span className="tenue">{correo}</span>}
               </div>
+              <SelectorTema />
               <button role="menuitem" onClick={cambiarContrasena}>
                 <Icono nombre="llave" />
                 Mi contraseña
@@ -344,6 +346,7 @@ export function Navegacion({
                       {selectorDePunto}
                     </label>
                   )}
+                  <SelectorTema />
                   <button className="hoja-fila" onClick={cambiarContrasena}>
                     <Icono nombre="llave" />
                     Mi contraseña
