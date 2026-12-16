@@ -350,8 +350,7 @@ export interface PollDraft {
 
 /**
  * Una persona que cubre un turno y a la que todavía no se le ha confirmado en el
- * grupo. El nombre viene completo porque es lo que va entre corchetes, y ahí
- * tiene que quedar claro a quién hay que etiquetar.
+ * grupo. Trae el nombre completo para la lista y el abreviado para el mensaje.
  */
 export interface ConfirmationRow {
   /** `${shiftId}:${participantId}`; es lo que se devuelve al confirmar. */
@@ -365,7 +364,10 @@ export interface ConfirmationRow {
   range: string;
   startMinute: number;
   endMinute: number;
+  /** Nombre completo, para la lista. */
   name: string;
+  /** «María Guadalupe Olivares E.», para el mensaje. */
+  messageName: string;
   assignedAt: string | null;
   assignedByName: string | null;
 }

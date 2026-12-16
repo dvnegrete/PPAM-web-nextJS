@@ -99,7 +99,7 @@ function armarTexto(filas: ConfirmationRow[]): string {
       : 'Confirmamos los siguientes horarios:';
 
   const lineas = [...porTurno.values()].map((grupo) => {
-    const nombres = enumerar(grupo.map((fila) => `[${fila.name}]`));
+    const nombres = enumerar(grupo.map((fila) => `*${fila.messageName}*`));
     // Entre asteriscos WhatsApp lo pone en negritas, igual que en la encuesta.
     return `- ${grupo[0].dayLabel} de *${grupo[0].range}*: ${nombres}`;
   });
