@@ -130,8 +130,21 @@ export function Encuesta({ locationId }: { locationId: string }) {
                 </div>
               </div>
 
+              <div className="tarjeta seccion-color naranja">
+                <h3>2. Pregunta para el grupo Suplencias o Comodin PPAM</h3>
+                <p className="tenue">
+                  Úsala como pregunta de la encuesta en ese grupo con las mismas opciones. 
+                  Dice dónde está el exhibidor porque ahí hay participantes de otros puntos;
+                  la ubicación sale del nombre y la dirección registrados en este punto.
+                </p>
+                <div className="copiable">
+                  <code>{borrador.substitutesText}</code>
+                  <BotonCopiar texto={borrador.substitutesText} />
+                </div>
+              </div>
+
               <div className="tarjeta seccion-color azul" style={{ marginBottom: '1rem' }}>
-                <h3>2. Opciones</h3>
+                <h3>3. Opciones</h3>
                 <p className="tenue">
                   WhatsApp pide capturarlas una por una, así que cada línea tiene su propio botón.
                 </p>
@@ -145,28 +158,7 @@ export function Encuesta({ locationId }: { locationId: string }) {
                 ))}
               </div>
 
-              <div className="tarjeta seccion-color morado" style={{ marginBottom: '1rem' }}>
-                <h3>¿Prefieres un mensaje normal?</h3>
-                <p className="tenue">
-                  Todo junto en un bloque, para pegarlo como mensaje de texto en vez de encuesta.
-                </p>
-                <pre className="bloque">{borrador.plainText}</pre>
-                <BotonCopiar texto={borrador.plainText} etiqueta="Copiar todo el mensaje" />
-              </div>
-
-              <div className="tarjeta seccion-color naranja">
-                <h3>Mensaje para el grupo Suplencias</h3>
-                <p className="tenue">
-                  Los mismos turnos, pedidos como apoyo y diciendo dónde está el exhibidor: en ese
-                  grupo hay participantes de otros puntos, que no sabrían a dónde llegar. La
-                  ubicación sale del nombre y la dirección registrados en este punto.
-                </p>
-                <pre className="bloque">{borrador.substitutesText}</pre>
-                <BotonCopiar
-                  texto={borrador.substitutesText}
-                  etiqueta="Copiar mensaje de suplencias"
-                />
-              </div>
+              
             </>
           )}
         </>
