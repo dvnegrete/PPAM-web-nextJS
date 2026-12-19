@@ -1864,8 +1864,11 @@ button.danger:hover:not(:disabled) { border-color: var(--alerta); filter: bright
   .tabla-ausencias th, .tabla-ausencias td { padding: 0.4rem 0.3rem; }
 }
 
-/* Impresión: solo el reporte, en claro aunque el panel esté en oscuro, y cada
-   mes en su propia página. Va al final para ganarle a la paleta oscura. */
+/* Impresión: solo el reporte, en claro aunque el panel esté en oscuro. Los
+   meses van seguidos en hoja carta; un mes no se parte entre dos
+   páginas. Va al final para ganarle a la paleta oscura. */
+@page { size: letter; margin: 1.5cm; }
+
 @media print {
   :root,
   :root[data-theme] {
@@ -1890,6 +1893,5 @@ button.danger:hover:not(:disabled) { border-color: var(--alerta); filter: bright
   .tabla-desplazable { overflow: visible; }
   .tabla-ausencias { min-width: 0; }
   .reporte-mes { break-inside: avoid; }
-  .reporte-mes + .reporte-mes { break-before: page; }
   * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
