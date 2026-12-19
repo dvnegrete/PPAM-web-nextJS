@@ -134,6 +134,39 @@ export interface ImportResult {
   }>;
 }
 
+/** Reporte de ausencias por turno: una tabla de semanas por días, por mes. */
+export interface AbsenceCell {
+  /** AAAA-MM-DD; `null` si ese día de la semana no cae en esta semana del mes. */
+  date: string | null;
+  hasShifts: boolean;
+  absences: number;
+}
+
+export interface AbsenceWeek {
+  week: number;
+  /** «Semana 1 (01–07)» */
+  label: string;
+  /** Lunes a domingo. */
+  days: AbsenceCell[];
+  total: number;
+}
+
+export interface AbsenceMonth {
+  year: number;
+  month: number;
+  label: string;
+  weeks: AbsenceWeek[];
+  /** Lunes a domingo. */
+  weekdayTotals: number[];
+  total: number;
+  /** Turnos cancelados por decisión de los encargados: no cuentan como ausencias. */
+  decisionCancellations: Array<{ date: string; range: string; reason: string; assigned: number }>;
+}
+
+export interface AbsenceReport {
+  months: AbsenceMonth[];
+}
+
 export interface MonthlySummary {
   year: number;
   month: number;
