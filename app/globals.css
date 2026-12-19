@@ -1821,3 +1821,75 @@ button.danger:hover:not(:disabled) { border-color: var(--alerta); filter: bright
   .attendance-table { display: none; }
   .attendance-list { display: block; }
 }
+
+/* ------------------------------------------------------------------ */
+/* Reportes: catálogo y reporte de ausencias por turno                 */
+/* ------------------------------------------------------------------ */
+
+.selector-reportes { margin-bottom: 1rem; }
+.selector-reportes p { margin: 0.4rem 0 0; font-size: 0.85rem; }
+
+.selector-mes { display: flex; gap: 0.4rem; margin: 0; padding: 0; border: 0; }
+.selector-mes legend { padding: 0; margin-bottom: 0.25rem; font-size: 0.85rem; color: var(--texto-tenue); }
+.selector-mes select { width: 9rem; }
+.selector-mes input { width: 6rem; }
+
+.reporte-nota { margin: -0.4rem 0 1rem; font-size: 0.85rem; }
+
+.reporte-mes { margin-bottom: 1rem; }
+.reporte-mes h3 { display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; }
+
+.tabla-desplazable { overflow-x: auto; }
+.tabla-ausencias { min-width: 34rem; font-variant-numeric: tabular-nums; }
+.tabla-ausencias th[scope='row'] { white-space: nowrap; font-weight: 600; color: var(--texto); }
+.tabla-ausencias td { text-align: center; }
+.tabla-ausencias th.numero { text-align: center; }
+.tabla-ausencias td.fuera { background: var(--fondo); }
+.tabla-ausencias td.sin-turnos { color: var(--texto-tenue); }
+.tabla-ausencias td.cero { color: var(--texto-tenue); }
+.tabla-ausencias td.con-ausencias { color: var(--alerta); background: var(--alerta-suave); font-weight: 700; }
+.tabla-ausencias .total { font-weight: 600; background: var(--superficie-alterna); }
+.tabla-ausencias tfoot th, .tabla-ausencias tfoot td { border-top: 2px solid var(--borde); }
+.tabla-ausencias .gran-total { color: var(--texto); }
+.tabla-ausencias .dia-inicial { display: none; text-decoration: none; }
+
+.cancelados-decision { margin-top: 0.9rem; }
+.cancelados-decision h4 { margin: 0 0 0.4rem; font-size: 0.9rem; }
+.cancelados-decision ul { margin: 0; padding-left: 1.1rem; display: grid; gap: 0.25rem; font-size: 0.9rem; }
+
+@media (max-width: 560px) {
+  .tabla-ausencias { min-width: 0; }
+  .tabla-ausencias .dia-completo { display: none; }
+  .tabla-ausencias .dia-inicial { display: inline; }
+  .tabla-ausencias th, .tabla-ausencias td { padding: 0.4rem 0.3rem; }
+}
+
+/* Impresión: solo el reporte, en claro aunque el panel esté en oscuro, y cada
+   mes en su propia página. Va al final para ganarle a la paleta oscura. */
+@media print {
+  :root,
+  :root[data-theme] {
+    --fondo: #ffffff;
+    --superficie: #ffffff;
+    --borde: #c9ced6;
+    --texto: #000000;
+    --texto-tenue: #444b55;
+    --acento: #1f6f4a;
+    --acento-suave: #e7f2ec;
+    --alerta: #b4232a;
+    --alerta-suave: #fdeceb;
+    --aviso: #7a6200;
+    --aviso-suave: #fff9c2;
+    --superficie-alterna: #eef0f3;
+    color-scheme: light;
+  }
+  body { background: #ffffff; }
+  .lateral, .barra-inferior, .telon-hoja, .contenido-cabecera, .no-imprimir,
+  .selector-reportes { display: none !important; }
+  .tarjeta { box-shadow: none; border-color: var(--borde); }
+  .tabla-desplazable { overflow: visible; }
+  .tabla-ausencias { min-width: 0; }
+  .reporte-mes { break-inside: avoid; }
+  .reporte-mes + .reporte-mes { break-before: page; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}

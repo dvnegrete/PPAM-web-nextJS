@@ -1,5 +1,6 @@
 import { api } from '@/lib/api';
 import type {
+  AbsenceReport,
   AttendanceRow,
   AuditHistoryPage,
   CategoriaBitacora,
@@ -35,6 +36,27 @@ export function fetchAttendance(
   to: string,
 ): Promise<AttendanceRow[]> {
   return api<AttendanceRow[]>(`/locations/${locationId}/reports/attendance?from=${from}&to=${to}`);
+}
+
+export interface YearMonth {
+  year: number;
+  /** 1 a 12. */
+  month: number;
+}
+
+/** Ausencias por semana y día de la semana; de 1 a 12 meses, ambos incluidos. */
+export function fetchAbsenceReport(
+  locationId: string,
+  from: YearMonth,
+  to: YearMonth,
+): Promise<AbsenceReport> {
+  const params = new URLSearchParams({
+    fromYear: String(from.year),
+    fromMonth: String(from.month),
+    toYear: String(to.year),
+    toMonth: String(to.month),
+  });
+  return api<AbsenceReport>(`/locations/${locationId}/reports/absences?${params.toString()}`);
 }
 
 export function fetchAuditHistory(query: AuditHistoryQuery): Promise<AuditHistoryPage> {
