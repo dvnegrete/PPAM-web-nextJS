@@ -149,8 +149,8 @@ export function ReporteAusencias({
       </div>
 
       <p className="tenue reporte-nota">
-        Cuenta las cancelaciones de participantes y los lugares no cubiertos de los turnos
-        cancelados porque no llegaron o no se completó el mínimo.
+        Cuenta los lugares que les faltaron a los turnos ya pasados para completar su cupo. Las
+        cancelaciones de participantes no se cuentan aquí.
       </p>
 
       {rangoInvalido && <div className="aviso atencion">{rangoInvalido}</div>}
@@ -168,7 +168,7 @@ function Celda({ celda }: { celda: AbsenceCell }) {
   if (!celda.date) return <td className="fuera" aria-label="Fuera del mes" />;
   if (!celda.hasShifts) {
     return (
-      <td className="sin-turnos" title={`${diaCorto(celda.date)}: sin turnos`}>
+      <td className="sin-turnos" title={`${diaCorto(celda.date)}: sin turnos pasados`}>
         —
       </td>
     );
@@ -176,7 +176,7 @@ function Celda({ celda }: { celda: AbsenceCell }) {
   return (
     <td
       className={celda.absences > 0 ? 'con-ausencias' : 'cero'}
-      title={`${diaCorto(celda.date)}: ${celda.absences} ausencia(s)`}
+      title={`${diaCorto(celda.date)}: ${celda.absences} lugar(es) sin cubrir`}
     >
       {celda.absences}
     </td>
@@ -186,9 +186,7 @@ function Celda({ celda }: { celda: AbsenceCell }) {
 function TablaMes({ mes }: { mes: AbsenceMonth }) {
   return (
     <div className="tarjeta reporte-mes">
-      <h3>
-        {mes.label}
-      </h3>
+      <h3>{mes.label}</h3>
 
       <div className="tabla-desplazable">
         <table className="tabla-ausencias">
