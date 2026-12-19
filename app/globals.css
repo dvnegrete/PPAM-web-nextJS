@@ -1836,8 +1836,13 @@ button.danger:hover:not(:disabled) { border-color: var(--alerta); filter: bright
 
 .reporte-nota { margin: -0.4rem 0 1rem; font-size: 0.85rem; }
 
+.solo-imprimir { display: none; }
+.titulo-impresion { margin-bottom: 1rem; text-align: center; }
+.titulo-impresion h2 { margin: 0; font-size: 1.4rem; }
+.titulo-impresion p { margin: 0.25rem 0 0; color: var(--texto-tenue); }
+
 .reporte-mes { margin-bottom: 1rem; }
-.reporte-mes h3 { display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; }
+.reporte-mes h3 { display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; color: var(--acento)}
 
 .tabla-desplazable { overflow-x: auto; }
 .tabla-ausencias { min-width: 34rem; font-variant-numeric: tabular-nums; }
@@ -1889,6 +1894,8 @@ button.danger:hover:not(:disabled) { border-color: var(--alerta); filter: bright
   body { background: #ffffff; }
   .lateral, .barra-inferior, .telon-hoja, .contenido-cabecera, .no-imprimir,
   .selector-reportes { display: none !important; }
+  .solo-imprimir { display: block; }
+  .reporte-nota { margin-top: 0; }
   .tarjeta { box-shadow: none; border-color: var(--borde); }
   .tabla-desplazable { overflow: visible; }
   .tabla-ausencias { min-width: 0; }

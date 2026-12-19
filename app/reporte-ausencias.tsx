@@ -4,7 +4,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { MONTH_NAMES } from '@/lib/calendar-labels';
 import { errorMessage } from '@/lib/errors';
 import { fetchAbsenceReport, type YearMonth } from '@/lib/services/reports';
-import type { AbsenceCell, AbsenceMonth, AbsenceReport } from '@/lib/types';
+import type { AbsenceCell, AbsenceMonth, AbsenceReport, Location } from '@/lib/types';
 
 /** Meses que admite un reporte; el servidor aplica el mismo límite. */
 const MAX_MESES = 12;
@@ -46,6 +46,12 @@ function diaLargo(fecha: string): string {
   return `${DIAS[indice].nombre} ${diaCorto(fecha)}`;
 }
 
+/** «Pto. 3 Chipitlan, Secundaria #4», o solo el nombre si no hay dirección; como en la encuesta. */
+function ubicacion(location: Location): string {
+  const direccion = location.address?.trim();
+  return direccion ? `${location.name}, ${direccion}` : location.name;
+}
+
 function SelectorMes({
   etiqueta,
   valor,
@@ -83,7 +89,13 @@ function SelectorMes({
  * Ausencias por turno: por cada mes, una tabla de semanas por días de la semana
  * con el número de ausencias de cada día.
  */
-export function ReporteAusencias({ locationId }: { locationId: string }) {
+export function ReporteAusencias({
+  locationId,
+  location,
+}: {
+  locationId: string;
+  location: Location;
+}) {
   const hoy = new Date();
   const actual = { year: hoy.getFullYear(), month: hoy.getMonth() + 1 };
   const [desde, setDesde] = useState<YearMonth>(actual);
@@ -119,6 +131,12 @@ export function ReporteAusencias({ locationId }: { locationId: string }) {
 
   return (
     <div className="reporte-ausencias">
+      {/* Solo en el PDF: va antes del primer mes, así que queda en la primera hoja. */}
+      <header className="titulo-impresion solo-imprimir">
+        <h2>Ausencias PPAM</h2>
+        <p>{ubicacion(location)}</p>
+      </header>
+
       <div className="tarjeta seccion-color azul month-controls no-imprimir">
         <SelectorMes etiqueta="Desde" valor={desde} onCambiar={setDesde} />
         <SelectorMes etiqueta="Hasta" valor={hasta} onCambiar={setHasta} />
@@ -170,9 +188,6 @@ function TablaMes({ mes }: { mes: AbsenceMonth }) {
     <div className="tarjeta reporte-mes">
       <h3>
         {mes.label}
-        <span className={`etiqueta ${mes.total > 0 ? 'faltante' : 'completo'}`}>
-          {mes.total === 1 ? '1 ausencia' : `${mes.total} ausencias`}
-        </span>
       </h3>
 
       <div className="tabla-desplazable">

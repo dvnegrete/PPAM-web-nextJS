@@ -241,7 +241,7 @@ export default function Page() {
               {pestana === 'turnos-fijos' && <TurnosFijos locationId={location.id} />}
               {pestana === 'usuarios' && <Usuarios locationId={location.id} />}
               {pestana === 'importar' && <Importar locationId={location.id} />}
-              {pestana === 'reportes' && <Reportes locationId={location.id} />}
+              {pestana === 'reportes' && <Reportes location={location} />}
               {pestana === 'bitacora' && <Bitacora esAdmin={cuenta?.role === 'ADMIN'} />}
               {pestana === 'ajustes' && (
                 <Ajustes location={location} onPuntoActualizado={cargarLocations} />

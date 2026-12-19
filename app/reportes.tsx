@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, type ComponentType } from 'react';
+import type { Location } from '@/lib/types';
 import { ReporteAusencias } from './reporte-ausencias';
 import { ReporteParticipacion } from './reporte-participacion';
 
@@ -15,7 +16,7 @@ const REPORTES: Array<{
   id: string;
   titulo: string;
   descripcion: string;
-  componente: ComponentType<{ locationId: string }>;
+  componente: ComponentType<{ locationId: string; location: Location }>;
 }> = [
   {
     id: 'participacion',
@@ -31,7 +32,7 @@ const REPORTES: Array<{
   },
 ];
 
-export function Reportes({ locationId }: { locationId: string }) {
+export function Reportes({ location }: { location: Location }) {
   const [elegido, setElegido] = useState(REPORTES[0].id);
   const reporte = REPORTES.find((item) => item.id === elegido) ?? REPORTES[0];
   const Componente = reporte.componente;
@@ -54,7 +55,7 @@ export function Reportes({ locationId }: { locationId: string }) {
         <p className="tenue">{reporte.descripcion}</p>
       </div>
 
-      <Componente locationId={locationId} />
+      <Componente locationId={location.id} location={location} />
     </section>
   );
 }
