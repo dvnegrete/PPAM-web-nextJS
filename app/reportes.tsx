@@ -27,7 +27,8 @@ const REPORTES: Array<{
   {
     id: 'ausencias',
     titulo: 'Ausencias por turno',
-    descripcion: 'Ausencias por semana y día de la semana, de uno a doce meses.',
+    descripcion:
+      'Lugares sin cubrir en los turnos, por semana y día de la semana, de uno a doce meses.',
     componente: ReporteAusencias,
   },
 ];
