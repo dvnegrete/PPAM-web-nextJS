@@ -144,7 +144,7 @@ export interface AbsenceCell {
 
 export interface AbsenceWeek {
   week: number;
-  /** «Semana 1 (01–07)» */
+  /** «Semana 1 (01–04)»: de lunes a domingo; la primera y la última pueden ser cortas. */
   label: string;
   /** Lunes a domingo. */
   days: AbsenceCell[];
