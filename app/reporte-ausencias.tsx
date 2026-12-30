@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { MONTH_NAMES } from '@/lib/calendar-labels';
 import { errorMessage } from '@/lib/errors';
 import { fetchAbsenceReport, type YearMonth } from '@/lib/services/reports';
+import { ubicacion } from '@/lib/texto';
 import type { AbsenceCell, AbsenceMonth, AbsenceReport, Location } from '@/lib/types';
 
 /** Meses que admite un reporte; el servidor aplica el mismo límite. */
@@ -44,12 +45,6 @@ function diaLargo(fecha: string): string {
   const [anio, mes, dia] = fecha.split('-').map(Number);
   const indice = (new Date(Date.UTC(anio, mes - 1, dia)).getUTCDay() + 6) % 7;
   return `${DIAS[indice].nombre} ${diaCorto(fecha)}`;
-}
-
-/** «Pto. 3 Chipitlan, Secundaria #4», o solo el nombre si no hay dirección; como en la encuesta. */
-function ubicacion(location: Location): string {
-  const direccion = location.address?.trim();
-  return direccion ? `${location.name}, ${direccion}` : location.name;
 }
 
 function SelectorMes({
