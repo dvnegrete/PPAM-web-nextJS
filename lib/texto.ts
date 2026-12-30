@@ -1,3 +1,5 @@
+import type { Location } from '@/lib/types';
+
 /**
  * Comparación de texto para buscar, espejo de `clave()` del servidor
  * (`server/src/participants/organization-fields.service.ts`).
@@ -67,4 +69,10 @@ export function telefonoLegible(e164: string): string {
   return /^(55|56|33|81)/.test(nacional)
     ? `${nacional.slice(0, 2)} ${nacional.slice(2, 6)} ${nacional.slice(6)}`
     : `${nacional.slice(0, 3)} ${nacional.slice(3, 6)} ${nacional.slice(6)}`;
+}
+
+/** «Pto. 3 Chipitlan, Secundaria #4», o solo el nombre si no hay dirección; como en la encuesta. */
+export function ubicacion(location: Location): string {
+  const direccion = location.address?.trim();
+  return direccion ? `${location.name}, ${direccion}` : location.name;
 }

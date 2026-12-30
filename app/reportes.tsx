@@ -4,6 +4,7 @@ import { useState, type ComponentType } from 'react';
 import type { Location } from '@/lib/types';
 import { ReporteAusencias } from './reporte-ausencias';
 import { ReporteParticipacion } from './reporte-participacion';
+import { ReporteTurnosDisponibles } from './reporte-turnos-disponibles';
 
 /**
  * Catálogo de reportes.
@@ -30,6 +31,12 @@ const REPORTES: Array<{
     descripcion:
       'Lugares sin cubrir en los turnos, por semana y día de la semana, de uno a doce meses.',
     componente: ReporteAusencias,
+  },
+  {
+    id: 'turnos-disponibles',
+    titulo: 'Turnos fijos disponibles',
+    descripcion: 'Lugares sin titular, por día y horario, en una imagen lista para compartir.',
+    componente: ReporteTurnosDisponibles,
   },
 ];
 
